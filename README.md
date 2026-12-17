@@ -8,8 +8,8 @@ By Clint Bodungen.
 
 In 45 minutes there's no room for detailed walkthroughs or real demos, so the talk is the high-level version: the tips, the tricks and the overall process I use to build games with AI agents without shipping slop.
 
-- **Slides:** `materials/` (added after the talk).
-- **Handout:** the tool reference, in `materials/` with the slides.
+- **Slides:** [ship-dont-slop-slides.pdf](materials/ship-dont-slop-slides.pdf). The video clips show as still frames in the PDF.
+- **Handout:** [HANDOUT.md](materials/HANDOUT.md), the tool reference and where to publish, with a link to every source. It's also the last three slides, and a PDF: [ship-dont-slop-handout.pdf](materials/ship-dont-slop-handout.pdf).
 
 ## Play CinderDelve free
 
