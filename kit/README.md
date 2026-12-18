@@ -26,12 +26,13 @@ One product requirements document (PRD) per milestone: goal, scope in and out, u
 
 ### 5. Install the skills: [skills/](skills/)
 
-Six Claude Code skills, each a folder with a `SKILL.md`. Copy the folders into your project's `.claude/skills/` (or `~/.claude/skills/` to use them in every project), and Claude Code picks them up. If you use a different coding agent, the `SKILL.md` files are plain Markdown instructions: point your agent at them, or paste them into its instructions file.
+Seven Claude Code skills, each a folder with a `SKILL.md`. Copy the folders into your project's `.claude/skills/` (or `~/.claude/skills/` to use them in every project), and Claude Code picks them up. If you use a different coding agent, the `SKILL.md` files are plain Markdown instructions: point your agent at them, or paste them into its instructions file.
 
 | Skill | What it does |
 |---|---|
 | [game-design-doc](skills/game-design-doc/SKILL.md) | Creates or updates a GDD section, keeps the decision log, and never contradicts it silently. |
 | [prd-milestone](skills/prd-milestone/SKILL.md) | Turns a milestone into a PRD with acceptance criteria, before any code. |
+| [qa-loop](skills/qa-loop/SKILL.md) | The entry point that runs the whole loop on an issue or a milestone: builder on a branch, tests, planted bugs, independent review, security, UAT and a regression check, round after round until every acceptance criterion passes with evidence, then your playtest. It calls the four skills below, and it stops and simplifies when the same fix fails twice. |
 | [independent-review](skills/independent-review/SKILL.md) | Reviews a branch or pull request as a second agent with no builder context: acceptance criteria, tests, planted bugs, regressions, security, visuals. Findings ranked. Never fixes code. |
 | [uat-browser](skills/uat-browser/SKILL.md) | Plays the web build in a real browser with Playwright, like a player, against the acceptance criteria, with screenshots and a pass and fail table. |
 | [regression-check](skills/regression-check/SKILL.md) | Compares a build with the previous one (seeded replays, screenshots, test counts) and reports what changed and whether it was intended. |
@@ -39,12 +40,16 @@ Six Claude Code skills, each a folder with a `SKILL.md`. Copy the folders into y
 
 ### 6. Run the loop, one milestone at a time
 
+Ask your agent to run the [`qa-loop`](skills/qa-loop/SKILL.md) skill on an issue or a milestone. It's the one entry point: it runs these steps in order, calls the other skills, and comes back to you when a build is ready to play.
+
 1. Split the PRD into issues, one feature each.
 2. A builder agent takes an issue, works on a branch, runs the tests, captures frames of any visual change, and opens a pull request.
-3. A different agent runs `independent-review` on it. Nothing merges with an unmet acceptance criterion.
-4. A UAT agent runs `uat-browser` (or your engine's equivalent) against the build, and `regression-check` compares it with the last one.
-5. You play the progressed build for feel and taste, and `playtest-to-issues` turns your notes into the next issues.
-6. When every acceptance criterion passes and you've signed off, the milestone is done. Write the next PRD.
+3. Each new check is shown to fail on a planted bug, then the bug is removed.
+4. A different agent runs `independent-review` on it. Nothing merges with an unmet acceptance criterion.
+5. A UAT agent runs `uat-browser` (or your engine's equivalent) against the build, and `regression-check` compares it with the last one.
+6. Every finding becomes a fix on the same pull request or a new issue, and the loop goes around again until every acceptance criterion passes with evidence. If the same fix fails twice, it stops and simplifies.
+7. You play the progressed build for feel and taste, and `playtest-to-issues` turns your notes into the next issues.
+8. When every acceptance criterion passes and you've signed off, the milestone is done. Write the next PRD.
 
 The skills assume a layout like this (rename anything, and tell your agents in `CLAUDE.md` or `AGENTS.md`):
 
