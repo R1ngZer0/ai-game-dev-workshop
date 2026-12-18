@@ -4,6 +4,23 @@ Materials for my talk **"AI for Game Development: From Idea to Playable Game"** 
 
 By Clint Bodungen.
 
+## Hand it to your AI
+
+Everything in this repo is written so an AI coding agent can use it directly. In most cases, you can point your agent at the whole repo (or give it just the files you want) and it will know what to do from there: set up the templates, install the skills, and start working with you on your game.
+
+1. **Make a GitHub repo for your game** (a free account is enough, and private is fine), then clone it to your machine. This whole process runs through git, issues and pull requests, so your agent needs a repo to work in.
+2. **Install the [GitHub CLI](https://cli.github.com/)** and sign in with `gh auth login`, so your agent can open issues and pull requests for you.
+3. **Open your coding agent in that folder** (Claude Code, Codex or whichever you use) and paste something like this:
+
+```
+Read https://github.com/R1ngZer0/ai-game-dev-workshop, starting with README.md and kit/README.md.
+Then set up this repo to build my game that way: add the skills, put the short version of the
+rules in CLAUDE.md (or AGENTS.md), and help me write a game design doc for my idea:
+[describe your game]. Track the work as GitHub issues and pull requests.
+```
+
+You're still the product owner. Read what it sets up, make the design calls, and play the builds yourself.
+
 ## The talk (December 18, 2026)
 
 One session has no room for hands-on walkthroughs or real demos, so the talk is the high-level version: the tips, the tricks and the overall process I use to build games with AI agents without shipping slop.

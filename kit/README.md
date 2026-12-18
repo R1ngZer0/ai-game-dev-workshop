@@ -2,6 +2,8 @@
 
 This is the process from my talk, in files you can use: templates for the two documents everything else hangs on, a worked example, the dev and QA loop rules I follow, Claude Code skills that run the loop, and real excerpts from two of my own games. It's all generic, so you can start your own game with it today. In the hands-on workshop, we'll build a vertical slice with this same loop.
 
+**Using an AI agent?** Make a GitHub repo for your game first, then point your agent at this folder, or at the whole repo, and ask it to set up your game's repo with this process. In most cases, it can take it from there. The [main README](../README.md#hand-it-to-your-ai) has a prompt you can paste.
+
 The short version of the method: you're the product owner and the playtester. The game design doc and a PRD per milestone are the contract. Build a vertical slice first, then grow it in milestones. Agents build, deterministic tests run, and a *different* agent reviews. You play progressed builds, and your notes become issues. Everything goes through git, issues and pull requests.
 
 ## What's here, in the order to use it
