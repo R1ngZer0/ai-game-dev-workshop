@@ -12,7 +12,7 @@ Everything here was checked on December 17, 2026. These are tools to know, not e
 | Engine: Unreal | UE 5.9 (Dec 10, 2026): Unreal Assistant (works with Claude Code, Codex, Cursor, OpenCode), Unreal MCP (Experimental); paid community servers on Fab | Epic: UE6 on an open MCP foundation; UE6 Early Access targeted for the end of 2027. |
 | Engine: Godot | Godot 4.8 (Dec 10, 2026); Godot AI, Godot MCP Pro (paid server), Coding-Solo godot-mcp; the headless CLI | Community only. Godot AI needs Godot 4.7+. The headless CLI can run the full loop. |
 | Agent workflow templates | Claude Code Game Studios (49 agents, 75 skills); godogen (skills for Claude Code, Codex, Antigravity) | Examples of encoding studio process as agents and skills. |
-| QA and playtesting | GdUnit4, GUT, Unity Test Framework, PlayGodot (custom Godot build), AltTester + LLM agent | The agent-plays-the-build approach from segment 6. |
+| QA and playtesting | GdUnit4, GUT, Unity Test Framework, PlayGodot (custom Godot build), AltTester + LLM agent | The agent-plays-the-build approach from segment 4. |
 
 **Sources** (checked December 17, 2026):
 
