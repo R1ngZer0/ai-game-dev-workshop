@@ -6,7 +6,7 @@ By Clint Bodungen.
 
 ## The talk (December 18, 2026)
 
-In 45 minutes there's no room for detailed walkthroughs or real demos, so the talk is the high-level version: the tips, the tricks and the overall process I use to build games with AI agents without shipping slop.
+In 90 minutes there's no room for hands-on walkthroughs or real demos, so the talk is the high-level version: the tips, the tricks and the overall process I use to build games with AI agents without shipping slop.
 
 - **Slides:** `materials/` (added after the talk).
 - **Handout:** the tool reference, in `materials/` with the slides.
